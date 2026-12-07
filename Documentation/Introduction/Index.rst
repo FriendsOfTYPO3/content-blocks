@@ -5,22 +5,21 @@
 Introduction
 ============
 
-A **Content Block** is a simplified, **component-based** approach of defining
-Content Types in TYPO3. This includes Content Elements, Page Types and generic
-Record Types. A YAML file serves as a central definition. Content Blocks acts
-hereby as a compiler for more complex low-level code. It adheres to best
-practices by default, significantly reducing boilerplate code.
+**Content Blocks** is a simple, **component-based** approach to defining
+Content Elements, Page Types and Record Types in TYPO3. Each
+Content Block is defined in its own YAML file, thereby hiding more complex low-level
+code while adhering to best practices and producing
+significantly less boilerplate code.
 
 .. note::
 
-   Content Blocks started out as a layer on top of TYPO3 and still is. The
-   long-term goal is to integrate the concept of a Content Block into the Core
-   as a first-class citizen. As of now, some knowledge of the underlying Core
-   API is required to fully grasp the possibilities of this extension and how
-   to customize it.
+   Content Blocks started out as a layer on top of TYPO3, which it still is. The
+   long-term goal is to fully integrate the Content Block concept into the Core.
+   Some knowledge of the Core API is useful to understand the functionality of
+   this extension and how to customize it.
 
-For more technical, historical and conceptual insights about Content Blocks we
-recommend these further readings:
+For more technical, historical and conceptual insights into Content Blocks we
+recommend reading:
 
 *  :ref:`About Content Elements <about_content_elements>`
 *  :ref:`Defining Content Types the Core way <core-content-types>`
@@ -32,18 +31,18 @@ Quick start
 ===========
 
 If you use the `Site Package Builder <https://get.typo3.org/sitepackage/new/>`_
-with the "Site Package Tutorial" package the generated site package contains
-two example Content Blocks. They are also explained in the
-`Site Package Tutorial, chapter Custom Content Blocks <https://docs.typo3.org/permalink/t3sitepackage:content-blocks>`_.
+while working through the "Site Package Tutorial", the site package that is
+generated contains two Content Blocks. See also the
+`Custom Content Blocks chapter in the Site Package Tutorial <https://docs.typo3.org/permalink/t3sitepackage:content-blocks>`_.
 
 .. _introduction-definition:
 
 Definition
 ==========
 
-The goal is to **encapsulate** all resources belonging to the Content Block
-inside one **component**. This leads to re-usable components, which can be
-easily copy-pasted into other projects.
+The goal is to **encapsulate** resources belonging to a Content Block
+inside one **component**. This produces re-usable components which can easily be
+copy-and-pasted into other projects.
 
 ..  card::
     :class: mb-4
@@ -70,16 +69,16 @@ easily copy-pasted into other projects.
                 *   :file:`setup.typoscript`
                 *   :file:`page.tsconfig`
 
-*  Learn more about the :ref:`Content Block definition <cb_definition>`
+*  Learn more about the :ref:`definition of a Content Block <cb_definition>`
 
 .. _introduction-config:
 
 config.yaml
 ===========
 
-This file is the **basis** for the definition. It defines **exactly** one
-Content Type. Using YAML over PHP includes a wider range of people, which is
-able to modify Content Blocks without the need of a developer.
+This file is the **basis** of the definition. It defines **exactly** one
+Content Type. Using YAML over PHP allows a wider range of people to
+modify Content Blocks without needing a developer.
 
 .. code-block:: yaml
    :caption: EXT:some_extension/ContentBlocks/ContentElements/content-block-name/config.yaml
@@ -97,10 +96,9 @@ able to modify Content Blocks without the need of a developer.
 Registration
 ============
 
-The registration works by simply placing a Content Block into a dedicated
-folder. For this purpose an already loaded extension is required as a host.
-Depending on the Content Type the Content Block is put into a predestinated
-sub-folder.
+A Content Block is registered by simply placing it in a
+folder in a loaded extension in your TYPO3 instance.
+Which folder depends on the content type.
 
 ..  card::
     :class: mb-4
@@ -146,11 +144,11 @@ Terminology
 
 A single **Content Block** is a small chunk of information, which defines exactly one Content Type.
 
-A **Content Type** is an entity in TYPO3, which defines a set of fields and their behavior.
+A **Content Type** is an entity in TYPO3 which defines a set of fields and their behavior.
 
-A **Content Element** is a special Content Type, which has a frontend rendering definition.
+A **Content Element** is a special Content Type which has a frontend rendering definition.
 
-A **Page Type** is a special Content Type, which defines the behavior of a web page.
+A **Page Type** is a special Content Type which defines the behavior of a web page.
 
 A **Record Type** is a generic Content Type.
 
